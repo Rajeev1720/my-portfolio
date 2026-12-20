@@ -1,0 +1,28 @@
+name: Verify public portfolio
+on:
+  push:
+    branches: [verify-portfolio]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - name: Verify public HTML and assets
+        run: |
+          base=https://rajeev1720.github.io/my-portfolio/
+          curl -fsSL "$base" | grep -F 'Rajeev Raj Neeli'
+          for file in dist/mark.svg dist/assets/*; do
+            curl -fsS "$base${file#dist/}" | cmp - "$file"
+          done
+      - name: Test production navigation and accessibility
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          sed 's|server.resolvedUrls.local\[0\]|"https://rajeev1720.github.io/my-portfolio/"|' site.test.js | node --input-type=module
