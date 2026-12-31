@@ -1,10 +1,10 @@
 @import "tailwindcss";
 :root {
-  --mint: #55ebd9;
-  --line: #202b3c;
+  --mint: #1453be;
+  --line: #dbe5f1;
   --heading: "Space Grotesk Variable", sans-serif;
-  color: #f5f8ff;
-  background: #070c15;
+  color: #102345;
+  background: #ffffff;
   font:
     16px "Manrope Variable",
     sans-serif;
@@ -31,13 +31,13 @@ h1 span {
   color: var(--mint);
 }
 :focus-visible {
-  outline: 3px solid #ffe184;
+  outline: 3px solid #a53864;
   outline-offset: 5px;
 }
 .skip {
   position: fixed;
   top: -80px;
-  background: #111;
+  background: #fff;
   z-index: 100;
   padding: 12px;
 }
@@ -48,7 +48,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: #070c15f5;
+  background: #ffffffed;
   border-bottom: 1px solid var(--line);
 }
 header .wrap {
@@ -61,7 +61,7 @@ header .wrap {
 nav {
   display: flex;
   gap: clamp(18px, 2.4vw, 40px);
-  color: #b4bfd1;
+  color: #425574;
   font-weight: 600;
   font-size: 14px;
 }
@@ -84,7 +84,7 @@ nav [aria-current]:after {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1px solid #3b485d;
+  border: 1px solid #9eb2ca;
   border-radius: 9px;
   padding: 15px 24px;
   font-weight: 750;
@@ -92,7 +92,7 @@ nav [aria-current]:after {
 }
 .talk {
   color: var(--mint);
-  border-color: #47cdbe;
+  border-color: #1453be;
   padding: 10px 18px;
   font-size: 14px;
 }
@@ -104,11 +104,11 @@ nav [aria-current]:after {
 .primary,
 .talk:hover {
   background: var(--mint);
-  color: #051821;
+  color: #fff;
 }
 .primary:hover {
-  color: #051821;
-  background: #84fff0;
+  color: #fff;
+  background: #123e90;
 }
 .menu {
   display: none;
@@ -116,17 +116,7 @@ nav [aria-current]:after {
 .hero {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 77% 49%, #1023468a, transparent 48%);
-}
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#749eff0a 1px, transparent 1px),
-    linear-gradient(90deg, #749eff0a 1px, transparent 1px);
-  background-size: 62px 62px;
-  mask-image: linear-gradient(90deg, transparent, #000);
+  background: linear-gradient(110deg, #ffffff, #edf8ff 65%, #fff2ed);
 }
 .hero .wrap {
   display: flex;
@@ -167,7 +157,7 @@ h1 {
 }
 .summary,
 .block-section p {
-  color: #b2bed0;
+  color: #415574;
   line-height: 1.8;
 }
 .summary {
@@ -176,28 +166,17 @@ h1 {
   margin: 23px 0 32px;
 }
 .social {
-  color: #bfcbdf;
+  color: #354d70;
 }
 .scroll {
   position: absolute;
   bottom: 32px;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #9daec3;
+  color: #4a607e;
 }
 .scroll svg {
   color: var(--mint);
-}
-.orbit {
-  position: absolute;
-  width: 53%;
-  right: -4%;
-  background: radial-gradient(ellipse, #16468740, transparent 68%);
-  animation: appear 1s ease-out;
-}
-canvas {
-  width: 100%;
-  transition: transform 1s ease-out;
 }
 @keyframes appear {
   from {
@@ -210,7 +189,7 @@ canvas {
   padding: 86px 0;
 }
 .block-section:nth-child(even) {
-  background: #0a111e;
+  background: #f5f9ff;
 }
 h2 {
   display: flex;
@@ -228,8 +207,8 @@ h3 {
   letter-spacing: -0.035em;
 }
 article {
-  background: #0e1726;
-  border: 1px solid #22314a;
+  background: #fff;
+  border: 1px solid #dbe5f1;
   border-radius: 16px;
   padding: 27px;
 }
@@ -238,14 +217,14 @@ article h3 {
 }
 .tag {
   font-size: 13px;
-  color: #cfdaec;
-  background: #19263b;
+  color: #29467a;
+  background: #edf4ff;
   border-radius: 6px;
   padding: 5px 10px;
 }
 .job {
   padding: 0 0 44px 30px;
-  border-left: 1px solid #2c4557;
+  border-left: 1px solid #b7cbee;
   position: relative;
   gap: 10px;
 }
@@ -261,7 +240,7 @@ article h3 {
   height: 11px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 0 5px #55ebd91c;
+  box-shadow: 0 0 0 5px #1453be1c;
 }
 .dates,
 .client {
@@ -270,7 +249,7 @@ article h3 {
 .job .client,
 #education .dates {
   margin: 6px 0;
-  color: #aebcd0;
+  color: #4a617c;
 }
 .job p {
   max-width: 700px;
@@ -304,7 +283,7 @@ details[open] svg {
 }
 footer {
   padding: 28px 0;
-  color: #afbed3;
+  color: #425574;
   font-size: 14px;
 }
 @media (max-width: 1000px) {
@@ -322,7 +301,7 @@ footer {
     display: grid;
     position: absolute;
     inset: 100% 0 auto;
-    background: #0b1320;
+    background: #fff;
     padding: 28px 7%;
     gap: 26px;
   }
@@ -350,7 +329,7 @@ footer {
   }
   .hero .wrap {
     display: block;
-    padding: 62px 0 0;
+    padding: 62px 0 210px;
   }
   .intro {
     width: 100%;
@@ -369,12 +348,6 @@ footer {
     font-size: 14px;
     padding: 13px 14px;
     gap: 6px;
-  }
-  .orbit {
-    position: relative;
-    width: min(100%, 420px);
-    right: auto;
-    margin: 8px auto;
   }
   .scroll {
     display: none;
@@ -406,5 +379,81 @@ footer {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+  }
+}
+.waves,
+.waves:before,
+.waves svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.waves:before {
+  mask-image: radial-gradient(ellipse 80% 61% at 58% 50%, black 54%, transparent 82%);
+  content: "";
+  background:
+    radial-gradient(ellipse 30% 45% at 66% 74%, #7df3de99, transparent),
+    radial-gradient(ellipse 22% 42% at 78% 55%, #99acff99, transparent),
+    radial-gradient(ellipse 30% 40% at 93% 32%, #ffcfbeaa, transparent);
+  animation: drift 11s ease-in-out infinite alternate;
+}
+.swell,
+.tide {
+  transform-origin: center;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+.tide {
+  animation-direction: alternate-reverse;
+  animation-duration: 6s;
+}
+@keyframes drift {
+  from {
+    transform: translateY(-4%) rotate(-2deg);
+  }
+  to {
+    transform: translateY(5%) rotate(3deg);
+  }
+}
+.paused:before,
+.paused g {
+  animation-play-state: paused;
+}
+.motion {
+  position: absolute;
+  right: 5%;
+  bottom: 24px;
+  z-index: 12;
+  background: #ffffffca;
+  border: 1px solid #b7cbee;
+  border-radius: 50%;
+  padding: 12px;
+}
+.motion:hover {
+  background: #fff;
+  color: var(--mint);
+}
+#contact {
+  background: linear-gradient(115deg, #ebfaff, #f1efff, #fff3ec);
+}
+@media (max-width: 760px) {
+  .waves {
+    top: auto;
+    height: 320px;
+    mask-image: linear-gradient(transparent,black 42%);
+    width: 170%;
+    left: -70%;
+  }
+  .hero .wrap {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
+  .waves:before {
+    animation: none;
   }
 }
