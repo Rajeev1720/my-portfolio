@@ -13,13 +13,13 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run build
+      - run: mv .github/workflows/verify.yml /tmp/verify.yml && npm run build
       - name: Verify public HTML and assets
         run: |
           base=https://rajeev1720.github.io/my-portfolio/
-          curl -fsSL "$base" | grep -F 'Rajeev Raj Neeli'
+          curl -fsSL "${base}?release=7a2d819" | grep -F 'Rajeev Raj Neeli'
           for file in dist/poster.webp dist/mark.svg dist/assets/*; do
-            curl -fsS "$base${file#dist/}" | cmp - "$file"
+            curl -fsS "$base${file#dist/}?release=7a2d819" | cmp - "$file" || { echo "::error::Mismatch $file"; exit 1; }
           done
       - name: Test production navigation and accessibility
         env:
@@ -44,6 +44,7 @@ jobs:
           await p.waitForTimeout(900)
           assert(!first.equals(await snap()))
           await p.evaluate(()=>document.querySelectorAll("main,header,footer,.motion").forEach(el=>el.style.visibility="hidden"))
+
           const before=await p.screenshot({path:"before.png"})
           await p.evaluate(()=>scrollTo({top:document.body.scrollHeight*.6,behavior:"instant"}))
           await p.waitForTimeout(1600)
