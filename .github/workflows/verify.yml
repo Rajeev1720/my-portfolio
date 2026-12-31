@@ -18,7 +18,7 @@ jobs:
         run: |
           base=https://rajeev1720.github.io/my-portfolio/
           curl -fsSL "$base" | grep -F 'Rajeev Raj Neeli'
-          for file in dist/mark.svg dist/assets/*; do
+          for file in dist/poster.webp dist/mark.svg dist/assets/*; do
             curl -fsS "$base${file#dist/}" | cmp - "$file"
           done
       - name: Test production navigation and accessibility
@@ -26,3 +26,22 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           sed 's|server.resolvedUrls.local\[0\]|"https://rajeev1720.github.io/my-portfolio/"|' site.test.js | node --input-type=module
+      - name: Verify live animation
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core'
+          import assert from 'node:assert/strict'
+          const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader']})
+          const p=await b.newPage()
+          await p.goto('https://rajeev1720.github.io/my-portfolio/')
+          await p.click('.motion')
+          await p.waitForTimeout(1000)
+          const snap=()=>p.locator('canvas').screenshot()
+          const first=await snap()
+          await p.waitForTimeout(400)
+          assert(first.equals(await snap()))
+          await p.click('.motion')
+          await p.waitForTimeout(800)
+          assert(!first.equals(await snap()))
+          await b.close()
+          JS
