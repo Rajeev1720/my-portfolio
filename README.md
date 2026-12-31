@@ -1,6 +1,6 @@
 # Rajeev Raj Neeli • Portfolio
 
-A static React site built with Vite, Tailwind CSS, Lucide and locally bundled fonts. The hero uses a draggable Three.js sculpture with a pause control and reduced-motion support. No backend, credentials or third-party runtime services are needed.
+A static React site built with Vite, Tailwind CSS, Lucide and locally bundled fonts. The background uses a scroll-driven Three.js landscape with a pause control and reduced-motion support. No backend, credentials or third-party runtime services are needed.
 
 ## Local development
 

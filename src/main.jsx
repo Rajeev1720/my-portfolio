@@ -127,13 +127,13 @@ function Hero() {
     <section id="home" className="hero">
       <div className="wrap relative">
         <div className="intro relative z-10">
-          <h1>Rajeev Raj Neeli</h1>
           <p className="role">Senior Agentic AI Engineer</p>
+          <h1>Rajeev Raj Neeli</h1>
           <p className="summary">
             I build AI systems that help clinical teams find answers, banks
             detect fraud, and public agencies plan ahead.
           </p>
-          <div className="flex gap-4 flex-wrap">
+          <div className="flex justify-center gap-4 flex-wrap">
             <a className="button primary" href="#projects">
               View projects <ArrowUpRight size={19} />
             </a>
@@ -142,8 +142,9 @@ function Hero() {
             </a>
           </div>
         </div>
-
-        <Backdrop />
+        <a className="explore" href="#about">
+          ↓ &nbsp; Scroll to explore
+        </a>
       </div>
     </section>
   );
@@ -247,6 +248,7 @@ function App() {
       <a className="skip" href="#home">
         Skip to content
       </a>
+      <Backdrop />
       <Header />
       <main>
         <Hero />
