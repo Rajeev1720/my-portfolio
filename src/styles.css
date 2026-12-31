@@ -1,6 +1,6 @@
 @import "tailwindcss";
 :root {
-  --mint: #ffbd89;
+  --mint: #efaeff;
   --line: #202b3c;
   --heading: "Space Grotesk Variable", sans-serif;
   color: #f5f8ff;
@@ -108,7 +108,7 @@ nav [aria-current]:after {
 }
 .primary:hover {
   color: #051821;
-  background: #b4dcff;
+  background: #f2d3ff;
 }
 .menu {
   display: none;
@@ -218,7 +218,7 @@ article h3 {
   height: 11px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 0 5px #ffbd891c;
+  box-shadow: 0 0 0 5px #efaeff1c;
 }
 .dates,
 .client {
@@ -237,7 +237,7 @@ article h3 {
 }
 .project:hover,
 .project:focus-within {
-  border-color: #459f9b;
+  border-color: #b66ee3;
   transform: translateY(-4px);
 }
 .project p {
@@ -352,124 +352,152 @@ footer {
     transform: none !important;
   }
 }
-.orbit {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  pointer-events: none;
-  animation: none;
-}
-.orbit canvas,
-.poster {
+.orbit,
+.orbit canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  pointer-events: none;
 }
 .motion {
-  position: fixed;
-  right: 3%;
+  position: absolute;
   bottom: 4%;
-  pointer-events: auto;
-  border: 1px solid #ffffff60;
-  background: #090c15db;
-  padding: 13px;
+  right: 4%;
+  border: 1px solid #ffffff55;
   border-radius: 50%;
-  z-index: 50;
+  padding: 13px;
+  z-index: 5;
 }
 header {
-  background: #06081198;
-  backdrop-filter: blur(14px);
+  background: #09051bf7;
   border: none;
 }
 .hero {
-  background: none;
+  background: radial-gradient(ellipse at 40% 55%, #591a75, #09051b 68%);
 }
 .hero .wrap {
-  display: flex;
+  min-height: max(580px, calc(100svh - 80px));
   text-align: center;
-  min-height: calc(100svh - 80px);
-  padding: 48px 0 120px;
-  align-items: center;
+  padding: 0;
 }
 .intro {
+  position: absolute;
+  top: 31%;
   width: 100%;
-  text-shadow: 0 3px 22px #070910;
+  translate: 0 -50%;
 }
 .role,
 .explore {
   font: 600 clamp(11px, 1vw, 14px) var(--heading);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 h1 {
-  font-size: clamp(45px, 8vw, 146px);
-  font-weight: 500;
-  margin: 18px 0;
-  line-height: 1;
+  font-size: clamp(46px, 8vw, 140px);
   letter-spacing: -0.075em;
+  line-height: 1;
+  margin: 16px 0;
 }
 .summary {
-  margin: 0 auto 30px;
-  color: #f0e9e7;
-  max-width: 530px;
-  line-height: 1.6;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+  color: #e7d9f4;
+  max-width: none;
 }
-.button,
+a.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 30px;
+  padding: 11px 19px;
+  font-weight: 750;
+  font-size: 14px;
+}
 .talk {
-  border-radius: 35px;
-  border-color: #ffffff70;
-  text-shadow: none;
+  border-radius: 30px;
+  border-color: #c991d4;
 }
-.button:not(.primary) {
-  background: #0a0911cc;
+.timeline {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  bottom: 16%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #ebadffc2;
+  background: linear-gradient(#0a051c52, transparent);
+}
+.timeline button {
+  position: relative;
+  padding: 25px 3px 12px;
+  font-weight: 700;
+  font-size: clamp(14px, 1.45vw, 22px);
+  text-shadow: 0 2px 5px black;
+}
+.timeline button:before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: white;
+  box-shadow: 0 0 13px 6px #be4dff;
+  border-radius: 50%;
+}
+.timeline [aria-pressed="true"]:before {
+  outline: 1px solid white;
+  outline-offset: 6px;
+}
+.timeline [aria-pressed="true"],
+.timeline button:hover,
+.motion:hover {
+  color: #f7bcff;
 }
 .explore {
   position: absolute;
   bottom: 5%;
+  left: 0;
   width: 100%;
   font-size: 11px;
 }
-.block-section,
-footer {
-  position: relative;
+.project:target {
+  border-color: var(--mint);
+  box-shadow: 0 0 26px #b147ee35;
 }
-.block-section,
 .block-section:nth-child(even) {
-  background: linear-gradient(90deg, #050811f5, #070914bd);
-  border-color: #ffffff20;
-  padding: clamp(72px, 12vh, 160px) 0;
+  background: #0c0920;
 }
 article {
-  background: #0c101acc;
-  border-color: #ffffff26;
+  background: #120e25;
+  border-color: #332c4a;
 }
 .tag {
-  background: #ffffff0d;
-}
-footer {
-  background: #070911e8;
-  box-shadow: 0 0 0 100vmax #070911e8;
-  clip-path: inset(0 -100vmax);
-  padding-right: 65px;
+  background: #211934;
 }
 @media (max-width: 760px) {
   .hero .wrap {
-    min-height: calc(100svh - 68px);
+    min-height: max(520px, calc(100svh - 68px));
+    width: 96%;
   }
   h1 {
     font-size: 11vw;
   }
-  .summary {
-    max-width: 380px;
-  }
   .role {
     letter-spacing: 0.12em;
   }
+  .timeline {
+    left: 0;
+    width: 100%;
+  }
+  .timeline button {
+    font-size: 13px;
+  }
+  .summary {
+    font-size: 14px;
+  }
   .motion {
-    bottom: 15px;
+    bottom: 3%;
   }
 }

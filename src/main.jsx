@@ -122,25 +122,34 @@ function Header() {
   );
 }
 
+const stops = ["Policy agents", "Fraud detection", "Demand forecasting"];
 function Hero() {
+  const [selected, select] = useState(0);
   return (
     <section id="home" className="hero">
+      <Backdrop project={selected} />
       <div className="wrap relative">
-        <div className="intro relative z-10">
+        <div className="intro">
           <p className="role">Senior Agentic AI Engineer</p>
           <h1>Rajeev Raj Neeli</h1>
-          <p className="summary">
-            I build AI systems that help clinical teams find answers, banks
-            detect fraud, and public agencies plan ahead.
+          <p className="summary" aria-live="polite">
+            {jobs[selected][0]} ·{" "}
+            {projects[selected][2].split(", ").slice(0, 2).join(" & ")}
           </p>
-          <div className="flex justify-center gap-4 flex-wrap">
-            <a className="button primary" href="#projects">
-              View projects <ArrowUpRight size={19} />
-            </a>
-            <a className="button" href="#contact">
-              <Mail size={18} /> Get in touch
-            </a>
-          </div>
+          <a className="primary" href={"#project-" + selected}>
+            View project <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="timeline" role="group" aria-label="Featured projects">
+          {stops.map((title, i) => (
+            <button
+              key={title}
+              aria-pressed={selected === i}
+              onClick={() => select(i)}
+            >
+              {title}
+            </button>
+          ))}
         </div>
         <a className="explore" href="#about">
           ↓ &nbsp; Scroll to explore
@@ -149,7 +158,6 @@ function Hero() {
     </section>
   );
 }
-
 function Section({ title, id, children }) {
   return (
     <section id={id} className="block-section">
@@ -221,7 +229,7 @@ function Projects() {
         {projects.map(([title, description, tech, detail], i) => {
           const Icon = [HeartPulse, ShieldCheck, ChartSpline][i];
           return (
-            <article key={title} className="project">
+            <article id={"project-" + i} key={title} className="project">
               <div className="client flex items-center gap-3">
                 <Icon />
                 {jobs[i][0]}
@@ -248,7 +256,7 @@ function App() {
       <a className="skip" href="#home">
         Skip to content
       </a>
-      <Backdrop />
+
       <Header />
       <main>
         <Hero />
