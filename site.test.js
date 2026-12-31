@@ -56,7 +56,22 @@ test("Production portfolio", async (t) => {
             .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
         );
       }
+      const clients = ["TMF Health", "Capital One", "State of Delaware"];
+      for (const [i, client] of clients.entries()) {
+        const stop = page.locator(".timeline button").nth(i);
+        await stop.click();
+        assert.equal(await stop.getAttribute("aria-pressed"), "true");
+        assert.ok(
+          (await page.locator(".summary").innerText()).includes(client),
+        );
+        assert.equal(
+          await page.locator(".primary").getAttribute("href"),
+          "#project-" + i,
+        );
+        assert.equal(await page.locator("#project-" + i).count(), 1);
+      }
       await page.click(".primary");
+      assert.equal(new URL(page.url()).hash, "#project-2");
       assert.equal(await page.locator("summary").count(), 3);
       for (const item of await page.locator("summary").all())
         await item.click();

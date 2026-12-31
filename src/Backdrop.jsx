@@ -1,7 +1,8 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export default function Backdrop() {
+import { mount } from "./velocity";
+export default function Backdrop({ project }) {
   const canvas = useRef(null);
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -9,37 +10,21 @@ export default function Backdrop() {
   const [ready, setReady] = useState(false);
   const player = useRef();
   useEffect(() => {
-    let disposed = false;
-    const el = canvas.current;
-    if (!el.getContext("webgl2", { alpha: true, antialias: true })) return;
-    import("./sculpture").then(({ mount }) => {
-      if (disposed) return;
-      player.current = mount(el);
-      setReady(true);
-    });
-    return () => {
-      disposed = true;
-      player.current?.dispose();
-    };
+    if (!canvas.current.getContext("2d")) return;
+    player.current = mount(canvas.current);
+    setReady(true);
+    return () => player.current?.dispose();
   }, []);
+  useEffect(() => {
+    player.current?.select(project);
+  }, [project]);
   useEffect(() => {
     player.current?.play(!paused);
   }, [paused, ready]);
   return (
     <>
       <div className="orbit">
-        {!ready && (
-          <img
-            className="poster"
-            src={import.meta.env.BASE_URL + "poster.webp"}
-            alt=""
-          />
-        )}
-        <canvas
-          aria-hidden="true"
-          ref={canvas}
-          style={{ opacity: ready ? 1 : 0 }}
-        />
+        <canvas aria-hidden="true" ref={canvas} />
       </div>
       {ready && (
         <button
