@@ -1,7 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { mount } from "./velocity";
 export default function Backdrop({ project }) {
   const canvas = useRef(null);
   const [paused, setPaused] = useState(
@@ -10,14 +9,25 @@ export default function Backdrop({ project }) {
   const [ready, setReady] = useState(false);
   const player = useRef();
   useEffect(() => {
-    if (!canvas.current.getContext("2d")) return;
-    player.current = mount(canvas.current);
-    setReady(true);
-    return () => player.current?.dispose();
+    const el = canvas.current;
+    let disposed = false;
+    const module = el.getContext("webgl2", { antialias: true })
+      ? import("./velocity")
+      : import("./fallback");
+    module.then(({ mount }) => {
+      if (!disposed) {
+        player.current = mount(el);
+        setReady(true);
+      }
+    });
+    return () => {
+      disposed = true;
+      player.current?.dispose();
+    };
   }, []);
   useEffect(() => {
     player.current?.select(project);
-  }, [project]);
+  }, [project, ready]);
   useEffect(() => {
     player.current?.play(!paused);
   }, [paused, ready]);

@@ -1,6 +1,6 @@
 # Rajeev Raj Neeli • Portfolio
 
-A static React site built with Vite, Tailwind CSS, Lucide and locally bundled fonts. The background uses Canvas light trails that respond to project selection with a pause control and reduced-motion support. No backend, credentials or third-party runtime services are needed.
+A static React site built with Vite, Tailwind CSS, Lucide and locally bundled fonts. The background uses Three.js light trails with a Canvas fallback that respond to project selection with a pause control and reduced-motion support. No backend, credentials or third-party runtime services are needed.
 
 ## Local development
 
