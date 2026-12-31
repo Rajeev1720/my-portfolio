@@ -26,19 +26,21 @@ export default function Backdrop() {
     player.current?.play(!paused);
   }, [paused, ready]);
   return (
-    <div className="orbit">
-      {!ready && (
-        <img
-          className="poster"
-          src={import.meta.env.BASE_URL + "poster.webp"}
-          alt=""
+    <>
+      <div className="orbit">
+        {!ready && (
+          <img
+            className="poster"
+            src={import.meta.env.BASE_URL + "poster.webp"}
+            alt=""
+          />
+        )}
+        <canvas
+          aria-hidden="true"
+          ref={canvas}
+          style={{ opacity: ready ? 1 : 0 }}
         />
-      )}
-      <canvas
-        aria-hidden="true"
-        ref={canvas}
-        style={{ opacity: ready ? 1 : 0 }}
-      />
+      </div>
       {ready && (
         <button
           className="motion"
@@ -48,6 +50,6 @@ export default function Backdrop() {
           {paused ? <Play size={15} /> : <Pause size={15} />}
         </button>
       )}
-    </div>
+    </>
   );
 }
