@@ -195,10 +195,6 @@ h1 {
   background: radial-gradient(ellipse, #16468740, transparent 68%);
   animation: appear 1s ease-out;
 }
-canvas {
-  width: 100%;
-  transition: transform 1s ease-out;
-}
 @keyframes appear {
   from {
     opacity: 0;
@@ -407,4 +403,44 @@ footer {
     animation: none !important;
     transform: none !important;
   }
+}
+.orbit {
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 58% 52%, #492aac50, transparent 59%),
+    radial-gradient(circle at 38% 35%, #009db844, transparent 53%);
+}
+.orbit canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  mask-image: radial-gradient(circle, #000 64%, transparent 71%);
+}
+.orbit canvas:active {
+  cursor: grabbing;
+}
+.motion {
+  position: absolute;
+  bottom: 2%;
+  right: 8%;
+  border-radius: 50%;
+  padding: 13px;
+  background: #101a32;
+  border: 1px solid #415270;
+}
+.motion:hover {
+  color: var(--mint);
+}
+.role {
+  background: linear-gradient(95deg, #6bffdf, #7cbdff 54%, #c988ff);
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  mask-image: radial-gradient(circle, #000 62%, transparent 70%);
 }

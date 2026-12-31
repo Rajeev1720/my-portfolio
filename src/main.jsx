@@ -23,7 +23,7 @@ import {
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import "./styles.css";
-import Orbit from "./Orbit";
+import Backdrop from "./Backdrop";
 import { jobs, projects, skills } from "./data";
 
 const sections = [
@@ -134,8 +134,8 @@ function Hero() {
           </h1>
           <p className="role">Senior Agentic AI Engineer</p>
           <p className="summary">
-            I build production AI agents and machine learning systems for
-            healthcare, finance, and public services.
+            I build AI systems that help clinical teams find answers, banks
+            detect fraud, and public agencies plan ahead.
           </p>
           <div className="flex gap-4 flex-wrap">
             <a className="button primary" href="#projects">
@@ -149,7 +149,8 @@ function Hero() {
             <Socials />
           </div>
         </div>
-        <Orbit />
+
+        <Backdrop />
         <a className="scroll" href="#about">
           <ArrowDown size={16} /> Scroll to explore
         </a>
@@ -262,10 +263,10 @@ function App() {
         <Section title="About me" id="about">
           <div className="grid md:grid-cols-2 gap-6 md:gap-14">
             <p>
-              I started out building hospital software in Python. After working
-              on manufacturing data pipelines, public service forecasts, and
-              card fraud detection, I returned to healthcare to build AI systems
-              for clinical teams.
+              I began my career building hospital software in Python. Over the
+              next decade, I worked with factory planners, state agencies, and
+              fraud investigators. Each team taught me something about how
+              people use data to make decisions under pressure.
             </p>
             <p>
               At TMF Health, I design agents that help reviewers find and
@@ -289,6 +290,10 @@ function App() {
           </div>
         </Section>
         <Section title="Get in touch" id="contact">
+          <p className="mb-6">
+            Building an AI product or growing your engineering team? I’d love to
+            hear what you’re working on.
+          </p>
           <Socials labels />
         </Section>
       </main>
