@@ -126,7 +126,6 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="hero">
-      <Backdrop />
       <div className="wrap relative">
         <div className="intro relative z-10">
           <div className="eyebrow">Hello, I’m</div>
@@ -151,6 +150,7 @@ function Hero() {
           </div>
         </div>
 
+        <Backdrop />
         <a className="scroll" href="#about">
           <ArrowDown size={16} /> Scroll to explore
         </a>
