@@ -1,72 +1,59 @@
 import {
   WebGLRenderer,
   Scene,
-  PerspectiveCamera,
-  TorusKnotGeometry,
-  ShaderMaterial,
+  OrthographicCamera,
   Mesh,
-  Points,
-  PointsMaterial,
-  BufferGeometry,
-  Float32BufferAttribute,
+  Group,
+  ShaderMaterial,
 } from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-// View-space reflections from curved studio lights on a polished surface.
+// Soft studio reflections and contact shading between stacked layers.
 const vertexShader = `
- varying vec3 normalV, positionV;
- void main(){
-  normalV=normalMatrix*normal;
-  vec4 p=modelViewMatrix*vec4(position,1.);
-  positionV=p.xyz;
-  gl_Position=projectionMatrix*p;
- }`;
+varying vec3 n, local;
+void main(){
+ local=position;
+ n=normalMatrix*normal;
+ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+}`;
 const fragmentShader = `
- varying vec3 normalV, positionV;
- uniform float time;
- float strip(float x,float width){return exp(-x*x/(width*width));}
- void main(){
-  vec3 n=normalize(normalV), v=normalize(-positionV);
-  vec3 r=reflect(-v,n);
-  float edge=pow(1.-max(dot(n,v),0.),2.);
-  float h=r.y+.24*sin(r.x*4.+r.z+time*.45);
-  float t=smoothstep(-1.6,1.7,positionV.x-positionV.y+.6*r.x);
-  vec3 tint=mix(vec3(.02,.94,.95),vec3(.08,.28,1.),smoothstep(0.,.57,t));
-  tint=mix(tint,vec3(.86,.22,1.),smoothstep(.48,1.,t));
-  vec3 col=vec3(.015,.025,.105)+tint*(.15+.66*strip(h-.45,.36)+.55*strip(h+.72,.23));
-  col+=mix(tint,vec3(1.),.8)*(.9*strip(h-.6,.07)+.55*strip(h+.84,.032));
-  col+=vec3(.68,.9,1.)*pow(max(0.,dot(r,normalize(vec3(-.8,.4,.5)))),22.);
-  col+=tint*strip(r.x-.88,.075)*.65;
-  col+=edge*(tint+.28);
-  gl_FragColor=vec4(col,1.);
- }`;
+varying vec3 n, local;
+uniform float layer;
+void main(){
+ vec3 N=normalize(n);
+ vec3 R=reflect(vec3(0.,0.,-1.),N);
+ float gloss=pow(abs(R.x*.85+R.z*.52),8.);
+ float edge=pow(1.-abs(N.z),2.);
+ float top=smoothstep(.065,.095,local.y);
+ float shine=.5+.5*sin(3.*R.x+local.z*.75+layer*.42);
+ vec3 metal=mix(vec3(.09,.16,.27),vec3(.72,.84,.98),.18+.6*shine);
+ metal+=gloss*.35+edge*.3;
+ if(layer==0.)metal=vec3(.08,.42,.95)+vec3(.22,.46,.55)*shine+edge*.3;
+ float d=max(abs(local.x),abs(local.z));
+ float light=layer==4.?1.:.35+.35*smoothstep(.95,1.55,d);
+ vec3 face=mix(vec3(.36,.55,.79),vec3(.93,.97,1.),.5+.16*local.x-.14*local.z);
+ if(layer==0.)face=vec3(.1,.55,1.);
+ vec3 color=mix(metal,face*light,top);
+ color+=.35*exp(-pow(abs(local.y-.066)*95.,2.));
+ gl_FragColor=vec4(color,1.);
+}`;
 export function mount(canvas) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   const scene = new Scene();
-  const camera = new PerspectiveCamera(38, 1, 0.1, 40);
-  camera.position.z = 10;
-  const material = new ShaderMaterial({
-    vertexShader,
-    fragmentShader,
-    uniforms: { time: { value: 0 } },
-  });
-  const knot = new Mesh(
-    new TorusKnotGeometry(1.52, 0.59, 360, 64, 2, 3),
-    material,
-  );
-  const coords = Array.from({ length: 1800 }, () => Math.random() * 9 - 4.5);
-  const dust = new Points(
-    new BufferGeometry().setAttribute(
-      "position",
-      new Float32BufferAttribute(coords, 3),
-    ),
-    new PointsMaterial({
-      color: 0x93cfff,
-      size: 0.016,
-      transparent: true,
-      opacity: 0.68,
-    }),
-  );
-  scene.add(knot, dust);
+  const camera = new OrthographicCamera(-3.35, 3.35, 3.35, -3.35, 0.1, 30);
+  camera.position.set(0, 5, 10);
+  camera.lookAt(0, 0, 0);
+  const stack = new Group();
+  const geometry = new RoundedBoxGeometry(3.18, 0.2, 3.18, 5, 0.09);
+  for (let layer = -4; layer <= 4; layer++) {
+    const material = new ShaderMaterial({
+      uniforms: { layer: { value: layer } },
+      vertexShader,
+      fragmentShader,
+    });
+    stack.add(new Mesh(geometry, material));
+  }
+  scene.add(stack);
   let frame,
     last = 0,
     visible = false,
@@ -76,13 +63,13 @@ export function mount(canvas) {
     y = 0,
     time = 0;
   function draw() {
-    knot.rotation.set(
-      0.4 * Math.sin(time * 0.44) + y,
-      time * 0.23 + x,
-      0.48 + time * 0.13,
-    );
-    dust.rotation.z = time * 0.035;
-    material.uniforms.time.value = time;
+    stack.rotation.x = y;
+    stack.rotation.y = 0.65 + x + time * 0.095;
+    stack.children.forEach((plate, i) => {
+      const level = i - 4;
+      plate.position.y = level * (0.325 + 0.035 * Math.sin(time * 0.65));
+      plate.rotation.y = level * 0.13 * Math.sin(time * 0.55 + 0.55);
+    });
     renderer.render(scene, camera);
   }
   function tick(now) {
@@ -134,8 +121,8 @@ export function mount(canvas) {
         canvas.onpointermove =
         canvas.onlostpointercapture =
           null;
-      for (const m of [dust, knot]) {
-        m.geometry.dispose();
+      geometry.dispose();
+      for (const m of stack.children) {
         m.material.dispose();
       }
       renderer.dispose();

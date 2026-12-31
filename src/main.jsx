@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   ArrowUp,
-  ArrowDown,
   Github,
   Linkedin,
   Mail,
@@ -128,10 +127,7 @@ function Hero() {
     <section id="home" className="hero">
       <div className="wrap relative">
         <div className="intro relative z-10">
-          <div className="eyebrow">Hello, I’m</div>
-          <h1>
-            Rajeev Raj Neeli<span>.</span>
-          </h1>
+          <h1>Rajeev Raj Neeli</h1>
           <p className="role">Senior Agentic AI Engineer</p>
           <p className="summary">
             I build AI systems that help clinical teams find answers, banks
@@ -145,15 +141,9 @@ function Hero() {
               <Mail size={18} /> Get in touch
             </a>
           </div>
-          <div className="mt-10">
-            <Socials />
-          </div>
         </div>
 
         <Backdrop />
-        <a className="scroll" href="#about">
-          <ArrowDown size={16} /> Scroll to explore
-        </a>
       </div>
     </section>
   );
